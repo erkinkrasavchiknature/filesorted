@@ -25,6 +25,18 @@ def export_result_as_csv(result: ProcessingResult) -> str:
     # Тақырып
     writer.writerow(['Параметр', 'Мән'])
     writer.writerow(['Файл атауы', result.uploaded_file.original_name])
+    if result.comparison:
+        writer.writerow(['До: Жол саны', result.comparison.get('before', {}).get('row_count')])
+        writer.writerow(['После: Жол саны', result.comparison.get('after', {}).get('row_count')])
+        writer.writerow(['До: Баған саны', result.comparison.get('before', {}).get('column_count')])
+        writer.writerow(['После: Баған саны', result.comparison.get('after', {}).get('column_count')])
+        writer.writerow(['Қате бар ма?', 'Иә' if result.error_message else 'Жоқ'])
+    if result.comparison:
+        writer.writerow(['До: Жол саны', result.comparison.get('before', {}).get('row_count')])
+        writer.writerow(['После: Жол саны', result.comparison.get('after', {}).get('row_count')])
+        writer.writerow(['До: Баған саны', result.comparison.get('before', {}).get('column_count')])
+        writer.writerow(['После: Баған саны', result.comparison.get('after', {}).get('column_count')])
+        writer.writerow(['Қате бар ма?', 'Иә' if result.error_message else 'Жоқ'])
     writer.writerow(['Жол саны', result.row_count])
     writer.writerow(['Баған саны', result.column_count])
     writer.writerow(['Жалпы null саны', result.total_nulls])
@@ -67,6 +79,7 @@ def export_result_as_json(result: ProcessingResult) -> str:
     """
     data = {
         'file': result.uploaded_file.original_name,
+        'comparison': result.comparison,
         'row_count': result.row_count,
         'column_count': result.column_count,
         'column_names': result.column_names,
@@ -77,5 +90,6 @@ def export_result_as_json(result: ProcessingResult) -> str:
         'numeric_stats': result.numeric_stats,
         'top_values': result.top_values,
         'processing_time_sec': result.processing_time,
+        'error': bool(result.error_message),
     }
     return json.dumps(data, ensure_ascii=False, indent=2)

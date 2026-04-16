@@ -75,6 +75,12 @@ class ProcessingResult(models.Model):
     # ТЗ 2.2 — Ең жиі кездесетін мәндер (top-N)
     top_values = models.JSONField(null=True, blank=True)    # {баған: [(мән, саны), ...]}
 
+    # Өңдеу алдындағы және кейінгі салыстыру
+    comparison = models.JSONField(null=True, blank=True)   # {'before': {'row_count': ..., 'column_count': ...}, 'after': {...}}
+
+    # Өңдеу алдындағы және кейінгі салыстыру
+    comparison = models.JSONField(null=True, blank=True)   # {'before': {'row_count': ..., 'column_count': ...}, 'after': {...}}
+
     # Өңдеу уақыты (секунд)
     processing_time = models.FloatField(null=True, blank=True)
 

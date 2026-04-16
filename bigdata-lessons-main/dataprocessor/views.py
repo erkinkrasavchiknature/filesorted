@@ -89,8 +89,19 @@ def process_view(request, file_id: int):
                 file_path = file_record.file.path
                 df = load_file_to_dataframe(file_path, file_record.file_type)
 
+                # Өңдеу алдындағы мәндер
+                before_shape = {
+                    'row_count': int(df.shape[0]),
+                    'column_count': int(df.shape[1]),
+                }
+
                 # Деректерді тазалау (қосымша)
                 df = clean_data(df)
+
+                after_shape = {
+                    'row_count': int(df.shape[0]),
+                    'column_count': int(df.shape[1]),
+                }
 
                 # 2. Нәтиже объектін дайындау
                 result_data = {}
@@ -130,6 +141,7 @@ def process_view(request, file_id: int):
                         'total_nulls':    null_info.get('total_nulls'),
                         'numeric_stats':  numeric or None,
                         'top_values':     top_vals or None,
+                        'comparison':     {'before': before_shape, 'after': after_shape},
                         'processing_time': round(elapsed, 3),
                         'error_message':  '',
                     }

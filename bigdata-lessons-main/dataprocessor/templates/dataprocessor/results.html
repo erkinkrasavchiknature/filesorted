@@ -23,7 +23,44 @@
 <div class="alert alert-danger">
     <strong>Қате:</strong> {{ result.error_message }}
 </div>
-{% else %}
+{% endif %}
+
+{% if result.comparison %}
+<div class="card mb-4 shadow-sm section-card">
+    <div class="card-header">🔄 Алдын-ала / кейінгі салыстыру</div>
+    <div class="card-body p-0">
+        <table class="table table-sm table-bordered mb-0 table-result">
+            <thead>
+                <tr>
+                    <th>Параметр</th>
+                    <th>До</th>
+                    <th>После</th>
+                    <th>Қате бар ма?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Жол саны</td>
+                    <td>{{ result.comparison.before.row_count }}</td>
+                    <td>{{ result.comparison.after.row_count }}</td>
+                    <td class="align-middle text-center" rowspan="2">
+                        {% if result.error_message %}
+                            <span class="badge bg-danger">Иә</span>
+                        {% else %}
+                            <span class="badge bg-success">Жоқ</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Баған саны</td>
+                    <td>{{ result.comparison.before.column_count }}</td>
+                    <td>{{ result.comparison.after.column_count }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
 
 <!-- ── Жалпы статистика карточкалары ── -->
 <div class="row g-3 mb-4">
@@ -144,8 +181,6 @@
     </div>
 </div>
 {% endif %}
-
-{% endif %} {# end if not error #}
 
 <div class="mt-3">
     <a href="{% url 'process' file_record.pk %}" class="btn btn-outline-primary me-2">↺ Қайта өңдеу</a>
